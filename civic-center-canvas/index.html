@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Civic Center Canvas</title>
+    <!-- Dark from the first frame, before the stylesheet arrives (it has the same color). -->
+    <style>html { background: #09090d; }</style>
+    <link rel="modulepreload" href="civicCenterCanvas.js" />
+    <link rel="modulepreload" href="civicCenterDrawing.js" />
+    <link rel="modulepreload" href="civicCenterRendering.js" />
+    <link rel="preload" href="county-of-marin-logo.png" as="image" />
+    <link rel="stylesheet" href="civic-center-canvas.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: var(--civic-center-canvas-ground);
+      }
+
+      /* The canvas fills its positioned parent. */
+      .backdrop {
+        position: relative;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop" id="civic-center-backdrop"></div>
+    <script type="module">
+      import { mountCivicCenterCanvas } from './civicCenterCanvas.js'
+
+      // Returns a cleanup function that stops the animation and removes the canvases.
+      mountCivicCenterCanvas(document.getElementById('civic-center-backdrop'))
+    </script>
+  </body>
+</html>

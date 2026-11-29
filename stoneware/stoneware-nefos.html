@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09090d">
+    <meta name="description" content="A study of convection over coffee. A sheet of vapor folds into luminous silver wisps above a pointillist stoneware mug.">
+    <link rel="icon" href="data:,">
+    <title>Convection — stoneware study 03</title>
+    <meta name="color-scheme" content="dark">
+    <style>html { background: #09090d; }</style>
+    <noscript><style>figure img { visibility: visible; }</style></noscript>
+    <link rel="modulepreload" href="./stoneware-study.js">
+    <link rel="modulepreload" href="./stoneware-print.js">
+    <link rel="modulepreload" href="../studies.js">
+    <link rel="modulepreload" href="./steam-vapor.js">
+    <link rel="preload" href="./stoneware-mug.svg" as="fetch" crossorigin>
+    <link rel="stylesheet" href="./stoneware.css">
+    <script type="module">
+      import { mountStudy } from './stoneware-study.js';
+      import { createVapor } from './steam-vapor.js';
+
+      mountStudy({
+        id: 'vapor-study', number: '03', label: 'Vapor study', title: 'Convection', createSteam: createVapor,
+        inspiration: { href: 'https://vorillaz.com/lab/nefos', label: 'Nefos' },
+      });
+    </script>
+  </head>
+  <body>
+    <main>
+      <figure aria-label="Fine silver steam billows and folds above coffee in a ribbed stoneware mug drawn in cyan and violet dots on a dark desk.">
+        <img src="./stoneware-mug.svg" width="1000" height="700" alt="Stoneware mug with a rounded brown lip and steam rising from the coffee.">
+      </figure>
+    </main>
+  </body>
+</html>

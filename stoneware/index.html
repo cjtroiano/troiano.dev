@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#08090d">
+    <meta name="description" content="A static SVG study of a diner coffee mug on a dark desk. Form and lighting, before particles and animation.">
+    <title>Diner — a study in form</title>
+    <link rel="icon" href="data:,">
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        background: #08090d;
+        color: #d6d3ce;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 100svh;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .scene {
+        display: block;
+        width: min(100%, 1280px, calc(100svh * 10 / 7));
+        height: auto;
+      }
+
+      .heading,
+      .caption {
+        position: absolute;
+        z-index: 1;
+        right: clamp(24px, 4vw, 64px);
+        left: clamp(24px, 4vw, 64px);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1.6;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .heading {
+        top: clamp(24px, 4vw, 48px);
+        margin: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font: inherit;
+      }
+
+      .index {
+        margin-right: 16px;
+        color: #727079;
+      }
+
+      .stage {
+        color: #727079;
+      }
+
+      .caption {
+        bottom: clamp(24px, 4vw, 48px);
+        color: #727079;
+      }
+
+      .caption p {
+        margin: 0;
+      }
+
+      a {
+        color: #a7a0b1;
+        text-decoration-color: #514b5d;
+        text-underline-offset: 5px;
+      }
+
+      a:hover {
+        color: #e2d4ef;
+      }
+
+      a:focus-visible {
+        outline: 1px solid #b5a1cb;
+        outline-offset: 7px;
+      }
+
+      @media (max-width: 600px) {
+        .scene {
+          width: 160%;
+          max-width: none;
+          margin-left: -5%;
+        }
+
+        .heading,
+        .caption {
+          font-size: 9px;
+          letter-spacing: 0.1em;
+        }
+
+        .caption {
+          align-items: flex-end;
+        }
+
+        .caption p {
+          max-width: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="heading">
+        <h1><span class="index">001</span>Diner mug</h1>
+        <span class="stage">Form &amp; light</span>
+      </header>
+      <img class="scene" src="./mug-scene.svg" width="1000" height="700" alt="Steam rising from black coffee in a tall ivory diner mug with gently pinched sides, a flared foot, and a tapered handle, resting on a dark wooden desk.">
+      <footer class="caption">
+        <p>Just the scene. Before the dots.</p>
+        <a href="./mug-scene.svg">Open SVG ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>

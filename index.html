@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#09090d">
+    <link rel="icon" href="data:,">
+    <title>Studies — troiano.dev</title>
+    <style>
+      :root { color-scheme: dark; background: #09090d; color: #ccc5d5; }
+      html, body { height: 100%; margin: 0; }
+      body { font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+      iframe {
+        position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+        background: #09090d; transition: opacity 180ms ease-in;
+      }
+      /* Switching: fade the old study out, swap, and let the new one fade its own art in. */
+      iframe.leaving { opacity: 0; }
+
+      .switcher {
+        position: fixed; z-index: 1; top: clamp(12px, 2vw, 24px); left: 50%; transform: translateX(-50%);
+        display: flex; align-items: center; gap: 4px; padding: 4px;
+        background: rgb(12 11 16 / 0.82); border: 1px solid #3b3744; border-radius: 3px;
+        backdrop-filter: blur(6px);
+        transition: opacity 300ms ease-out;
+      }
+      .switcher.idle:not(:hover):not(:focus-within) { opacity: 0.25; }
+
+      .switcher button, .switcher select, .switcher a {
+        min-height: 32px; padding: 4px 10px; border: 1px solid transparent; border-radius: 2px;
+        background: transparent; color: inherit; font: inherit; letter-spacing: 0.08em; cursor: pointer;
+        text-decoration: none; display: inline-flex; align-items: center;
+      }
+      .switcher select { text-transform: uppercase; }
+      .switcher option { background: #0c0b10; text-transform: none; }
+      .switcher :is(button, select, a):hover { border-color: #8e78a4; color: #fff; }
+      :focus-visible { outline: 2px solid #8edce2; outline-offset: 2px; }
+
+      noscript { display: block; max-width: 40rem; margin: 10vh auto; padding: 0 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+
+      @media (prefers-reduced-motion: reduce) { .switcher, iframe { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <nav class="switcher" aria-label="Studies" hidden>
+      <button type="button" id="prev" aria-label="Previous study" title="Previous (←)">←</button>
+      <select id="pick" aria-label="Choose a study"></select>
+      <button type="button" id="next" aria-label="Next study" title="Next (→)">→</button>
+      <a id="open" target="_blank" rel="noopener" title="Open on its own page" aria-label="Open study in a new tab">↗</a>
+    </nav>
+    <iframe id="stage" title="Study"></iframe>
+
+    <noscript>
+      <!-- Keep in step with the listed studies in studies.js. -->
+      <h1>Studies</h1>
+      <ul>
+        <li><a href="./civic-center-canvas/">Civic Center</a></li>
+        <li><a href="./stoneware/stoneware-nefos.html">Convection — vapor study</a></li>
+      </ul>
+    </noscript>
+
+    <script type="module">
+      // Which studies appear here, and in what order, is set in studies.js.
+      import { listedStudies as studies } from './studies.js'
+
+      const nav = document.querySelector('.switcher')
+      const stage = document.getElementById('stage')
+      const pick = document.getElementById('pick')
+      const open = document.getElementById('open')
+
+      for (const s of studies) pick.add(new Option(s.label, s.id))
+      // One study needs no switcher; the art gets the whole screen.
+      nav.hidden = studies.length < 2
+
+      const indexFromHash = () => Math.max(0, studies.findIndex((s) => s.id === location.hash.slice(1)))
+      let current = -1
+
+      function show(i) {
+        i = (i + studies.length) % studies.length
+        if (i === current) return
+        current = i
+        const s = studies[i]
+        swapStage(s.url)
+        stage.title = s.label
+        open.href = s.url
+        pick.value = s.id
+        document.title = `${s.label} — Studies — troiano.dev`
+        if (location.hash.slice(1) !== s.id) history.replaceState(null, '', `#${s.id}`)
+      }
+
+      // First load goes straight in; later swaps wait for the old study to fade out.
+      // Rapid clicks just retarget the pending swap, so only the last pick loads.
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+      let pendingUrl
+      function swapStage(url) {
+        if (!stage.getAttribute('src') || reduceMotion.matches) { stage.src = url; return }
+        const fading = pendingUrl !== undefined
+        pendingUrl = url
+        if (fading) return
+        stage.classList.add('leaving')
+        stage.addEventListener('transitionend', () => {
+          stage.src = pendingUrl
+          pendingUrl = undefined
+        }, { once: true })
+      }
+      stage.addEventListener('load', () => stage.classList.remove('leaving'))
+
+      document.getElementById('prev').onclick = () => show(current - 1)
+      document.getElementById('next').onclick = () => show(current + 1)
+      pick.onchange = () => show(studies.findIndex((s) => s.id === pick.value))
+      addEventListener('hashchange', () => show(indexFromHash()))
+      addEventListener('keydown', (e) => {
+        if (e.target === pick || e.altKey || e.metaKey || e.ctrlKey) return
+        if (e.key === 'ArrowLeft') show(current - 1)
+        if (e.key === 'ArrowRight') show(current + 1)
+      })
+      // Arrow keys stop reaching this page once the iframe has focus, so pull focus back after it loads.
+      stage.addEventListener('load', () => stage.blur())
+
+      // Fade the switcher out after a few seconds of no pointer activity so it doesn't cover the art.
+      let idleTimer
+      const wake = () => {
+        nav.classList.remove('idle')
+        clearTimeout(idleTimer)
+        idleTimer = setTimeout(() => nav.classList.add('idle'), 2500)
+      }
+      addEventListener('pointermove', wake)
+      addEventListener('keydown', wake)
+      wake()
+
+      show(indexFromHash())
+    </script>
+  </body>
+</html>

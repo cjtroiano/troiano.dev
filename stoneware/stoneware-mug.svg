@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1000 700" style="background:#08090d" role="img" aria-labelledby="scene-title scene-description">
+  <title id="scene-title">Ribbed stoneware mug on a desk</title>
+  <desc id="scene-description">A tall, warm-white stoneware coffee mug inspired by the supplied photograph. Its broad mouth has an earthy brown glazed lip, its gently tapered body has fine horizontal throwing rings, and a tall rounded oval handle sits on the right. Steam rises above the coffee. The mug rests on a dark wooden desk.</desc>
+
+  <defs>
+    <radialGradient id="backdrop-light" cx="52%" cy="47%" r="57%">
+      <stop stop-color="#1b1b25"/>
+      <stop offset="0.58" stop-color="#0e0f16"/>
+      <stop offset="1" stop-color="#08090d"/>
+    </radialGradient>
+    <linearGradient id="desktop-material" x1="0" y1="438" x2="0" y2="652" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#15141b"/>
+      <stop offset="0.58" stop-color="#242025"/>
+      <stop offset="1" stop-color="#19171d"/>
+    </linearGradient>
+    <radialGradient id="desktop-light" cx="44%" cy="46%" r="50%">
+      <stop stop-color="#aaa18c" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#aaa18c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk-front-material" x1="0" y1="652" x2="0" y2="682" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#211d23"/>
+      <stop offset="0.16" stop-color="#15131a"/>
+      <stop offset="1" stop-color="#0b0b10"/>
+    </linearGradient>
+    <linearGradient id="desk-edge-light">
+      <stop stop-color="#86bec9" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#86bec9" stop-opacity="0.16"/>
+      <stop offset="0.7" stop-color="#a08db5" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#a08db5" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="stoneware-material" x1="322" y1="0" x2="582" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b9490"/>
+      <stop offset="0.08" stop-color="#c4cac0"/>
+      <stop offset="0.25" stop-color="#eeede3"/>
+      <stop offset="0.48" stop-color="#e1e1d5"/>
+      <stop offset="0.69" stop-color="#c7cbc1"/>
+      <stop offset="0.87" stop-color="#a1aba4"/>
+      <stop offset="1" stop-color="#747e80"/>
+    </linearGradient>
+    <linearGradient id="body-shade" x1="0" y1="248" x2="0" y2="576" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#344039" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#344039" stop-opacity="0.01"/>
+      <stop offset="0.86" stop-color="#344039" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#202924" stop-opacity="0.24"/>
+    </linearGradient>
+    <radialGradient id="softbox" cx="28%" cy="26%" r="75%">
+      <stop stop-color="#fffef2" stop-opacity="0.16"/>
+      <stop offset="0.8" stop-color="#fffef2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glaze-reflection" x1="0" y1="256" x2="0" y2="552" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffff4" stop-opacity="0.29"/>
+      <stop offset="0.35" stop-color="#fffff4" stop-opacity="0.12"/>
+      <stop offset="0.85" stop-color="#fffff4" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#fffff4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ridge-shadow" x1="322" y1="0" x2="582" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6d766b" stop-opacity="0.04"/>
+      <stop offset="0.22" stop-color="#6d766b" stop-opacity="0.17"/>
+      <stop offset="0.62" stop-color="#6d766b" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#6d766b" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="ridge-light" x1="322" y1="0" x2="582" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffff2" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#fffff2" stop-opacity="0.28"/>
+      <stop offset="0.65" stop-color="#fffff2" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#fffff2" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="heel-material" x1="340" y1="0" x2="564" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9fa89b"/>
+      <stop offset="0.3" stop-color="#c8cbbd"/>
+      <stop offset="0.65" stop-color="#bcc2b5"/>
+      <stop offset="1" stop-color="#7e8b81"/>
+    </linearGradient>
+
+    <linearGradient id="handle-material" x1="568" y1="268" x2="692" y2="465" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b8c0b2"/>
+      <stop offset="0.35" stop-color="#96a394"/>
+      <stop offset="0.7" stop-color="#788c7f"/>
+      <stop offset="1" stop-color="#a6b5a0"/>
+    </linearGradient>
+    <linearGradient id="handle-rounding" x1="0" y1="261" x2="0" y2="477" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8e9db"/>
+      <stop offset="0.35" stop-color="#d5dece"/>
+      <stop offset="0.7" stop-color="#bdcdbb"/>
+      <stop offset="1" stop-color="#d0d8c4"/>
+    </linearGradient>
+    <linearGradient id="handle-sheen" x1="0" y1="261" x2="0" y2="477" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffef0" stop-opacity="0.48"/>
+      <stop offset="0.32" stop-color="#fffef0" stop-opacity="0.27"/>
+      <stop offset="0.66" stop-color="#fffef0" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#fff9e6" stop-opacity="0.36"/>
+    </linearGradient>
+    <linearGradient id="upper-joint" x1="568" y1="0" x2="599" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a7b4a3" stop-opacity="0"/>
+      <stop offset="0.38" stop-color="#c4ceba" stop-opacity="0.8"/>
+      <stop offset="0.65" stop-color="#d4dcc7" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#b6c4ad" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lower-joint" x1="550" y1="0" x2="580" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a6b5a3" stop-opacity="0"/>
+      <stop offset="0.38" stop-color="#bfccb5" stop-opacity="0.75"/>
+      <stop offset="0.7" stop-color="#d1dac2" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#b4c4ae" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- The glaze wraps over the crown and fades into the exterior clay. -->
+    <radialGradient id="fired-glaze" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(452 231.9) scale(130 25.4)">
+      <stop offset="0.54" stop-color="#685039"/>
+      <stop offset="0.72" stop-color="#886842"/>
+      <stop offset="0.84" stop-color="#ab895d"/>
+      <stop offset="0.91" stop-color="#b5986d"/>
+      <stop offset="0.95" stop-color="#a18459"/>
+      <stop offset="1" stop-color="#a18459" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glaze-glint">
+      <stop stop-color="#fff0cd" stop-opacity="0"/>
+      <stop offset="0.38" stop-color="#fff0cd" stop-opacity="0.18"/>
+      <stop offset="0.55" stop-color="#fff0cd" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#fff0cd" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="inner-ceramic" x1="0" y1="214" x2="0" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ac9f86"/>
+      <stop offset="0.19" stop-color="#cccfbd"/>
+      <stop offset="0.4" stop-color="#aebda3"/>
+      <stop offset="1" stop-color="#829676"/>
+    </linearGradient>
+    <radialGradient id="coffee-material" cx="34%" cy="12%" r="85%">
+      <stop stop-color="#392b1e"/>
+      <stop offset="0.4" stop-color="#241b14"/>
+      <stop offset="1" stop-color="#101310"/>
+    </radialGradient>
+    <linearGradient id="coffee-reflection">
+      <stop stop-color="#e6d8b4" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#e6d8b4" stop-opacity="0.2"/>
+      <stop offset="0.7" stop-color="#e6d8b4" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#e6d8b4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="steam-density" x1="0" y1="105" x2="0" y2="291" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c3d1d4" stop-opacity="0"/>
+      <stop offset="0.23" stop-color="#c3d1d4" stop-opacity="0.04"/>
+      <stop offset="0.56" stop-color="#d6dedb" stop-opacity="0.23"/>
+      <stop offset="0.82" stop-color="#d6dedb" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#d6dedb" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glaze-soft" x="-50%" y="-20%" width="200%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="edge-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+    <filter id="steam-soft" x="-50%" y="-20%" width="200%" height="140%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+    <filter id="shadow-soft" x="-30%" y="-150%" width="160%" height="400%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="contact-soft" x="-20%" y="-100%" width="140%" height="300%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+
+    <path id="body-shape" d="M322 237 C323 328 327 441 337 523 C338 534 340 543 343 549 C351 566 397 575 452 575 C507 575 553 566 561 549 C565 541 566 532 567 521 C577 437 581 327 582 231 Z"/>
+    <path id="handle-spine" d="M579 299 C607 268 634 255 655 275 C677 296 684 328 680 364 C676 402 661 436 639 452 C618 467 593 465 571 449"/>
+    <clipPath id="body-clip"><use href="#body-shape"/></clipPath>
+    <mask id="handle-volume" maskUnits="userSpaceOnUse" x="540" y="240" width="175" height="255">
+      <use href="#handle-spine" fill="none" stroke="white" stroke-width="25" stroke-linecap="round"/>
+    </mask>
+    <ellipse id="mouth" cx="452" cy="231.7" rx="116" ry="16.6"/>
+    <clipPath id="opening-clip"><use href="#mouth"/></clipPath>
+
+    <g id="throwing-ring" fill="none">
+      <path d="M312 -8 C355 8 400 18 452 18 C504 18 549 8 592 -8" stroke="url(#ridge-shadow)" stroke-width="1.5"/>
+      <path d="M312 -6.6 C355 9.4 400 19.4 452 19.4 C504 19.4 549 9.4 592 -6.6" stroke="url(#ridge-light)" stroke-width="0.9"/>
+    </g>
+  </defs>
+
+  <g id="background"><path fill="url(#backdrop-light)" d="M0 0H1000V700H0Z"/></g>
+  <g id="desk">
+    <path fill="url(#desktop-material)" d="M0 438H1000V652H0Z"/>
+    <path fill="url(#desktop-light)" d="M0 438H1000V652H0Z"/>
+    <path d="M0 438.5H1000" fill="none" stroke="url(#desk-edge-light)"/>
+    <g fill="none" stroke="#c0a78f" stroke-width="0.8" opacity="0.055">
+      <path d="M0 473C164 469 236 478 375 472S692 468 1000 473"/>
+      <path d="M0 487C177 483 265 490 394 487S763 481 1000 488"/>
+      <path d="M0 582C144 578 203 586 325 582S556 577 704 581S885 586 1000 579"/>
+      <path d="M0 610C197 615 255 607 451 611S742 616 1000 608"/>
+      <path d="M0 633C133 628 250 635 388 630S698 633 1000 629"/>
+    </g>
+    <path fill="url(#desk-front-material)" d="M0 652H1000V682H0Z"/>
+    <path d="M0 652.5H1000" fill="none" stroke="url(#desk-edge-light)"/>
+  </g>
+  <g id="cast-shadow" fill="#030509">
+    <ellipse cx="513" cy="578" rx="176" ry="21" opacity="0.58" filter="url(#shadow-soft)"/>
+    <ellipse cx="453" cy="568.5" rx="110" ry="12" opacity="0.88" filter="url(#contact-soft)"/>
+  </g>
+
+  <g id="mug">
+    <g id="handle" fill="none" stroke-linecap="round">
+      <use href="#handle-spine" transform="translate(1.8 1.5)" stroke="#78877a" stroke-width="26" opacity="0.8" filter="url(#edge-soft)"/>
+      <use href="#handle-spine" stroke="url(#handle-material)" stroke-width="25"/>
+      <!-- Offset lighting across one round section, rather than a flat outlined band. -->
+      <g mask="url(#handle-volume)">
+        <use href="#handle-spine" transform="translate(-3.1 -2.5)" stroke="url(#handle-rounding)" stroke-width="19" filter="url(#glaze-soft)"/>
+        <use href="#handle-spine" transform="translate(-4 -2.8)" stroke="url(#handle-sheen)" stroke-width="11" filter="url(#glaze-soft)"/>
+        <path d="M592 282 C612 265 632 261 648 272" stroke="#fffef0" stroke-width="2.4" opacity="0.32" filter="url(#edge-soft)"/>
+        <path d="M607 459 C618 459 630 455 639 447" stroke="#edf0d9" stroke-width="2" opacity="0.22" filter="url(#edge-soft)"/>
+      </g>
+    </g>
+
+    <g id="body">
+      <use href="#body-shape" fill="url(#stoneware-material)"/>
+      <use href="#body-shape" fill="url(#body-shade)"/>
+      <use href="#body-shape" fill="url(#softbox)"/>
+      <g clip-path="url(#body-clip)">
+        <g id="horizontal-throwing-rings" opacity="0.85">
+          <use href="#throwing-ring" y="244"/>
+          <use href="#throwing-ring" y="252"/>
+          <use href="#throwing-ring" y="260"/>
+          <use href="#throwing-ring" y="268"/>
+          <use href="#throwing-ring" y="276"/>
+          <use href="#throwing-ring" y="284"/>
+          <use href="#throwing-ring" y="292"/>
+          <use href="#throwing-ring" y="300"/>
+          <use href="#throwing-ring" y="308"/>
+          <use href="#throwing-ring" y="316"/>
+          <use href="#throwing-ring" y="324"/>
+          <use href="#throwing-ring" y="332"/>
+          <use href="#throwing-ring" y="340"/>
+          <use href="#throwing-ring" y="348"/>
+          <use href="#throwing-ring" y="356"/>
+          <use href="#throwing-ring" y="364"/>
+          <use href="#throwing-ring" y="372"/>
+          <use href="#throwing-ring" y="380"/>
+          <use href="#throwing-ring" y="388"/>
+          <use href="#throwing-ring" y="396"/>
+          <use href="#throwing-ring" y="404"/>
+          <use href="#throwing-ring" y="412"/>
+          <use href="#throwing-ring" y="420"/>
+          <use href="#throwing-ring" y="428"/>
+          <use href="#throwing-ring" y="436"/>
+          <use href="#throwing-ring" y="444"/>
+          <use href="#throwing-ring" y="452"/>
+          <use href="#throwing-ring" y="460"/>
+          <use href="#throwing-ring" y="468"/>
+          <use href="#throwing-ring" y="476"/>
+          <use href="#throwing-ring" y="484"/>
+          <use href="#throwing-ring" y="492"/>
+          <use href="#throwing-ring" y="500"/>
+          <use href="#throwing-ring" y="508"/>
+          <use href="#throwing-ring" y="516"/>
+          <use href="#throwing-ring" y="524"/>
+          <use href="#throwing-ring" y="532"/>
+          <use href="#throwing-ring" y="540"/>
+          <use href="#throwing-ring" y="548"/>
+        </g>
+        <path d="M342 260 C344 340 348 429 356 502 C357 516 359 530 362 539 L378 546 C373 501 371 460 366 415 C361 354 358 304 361 260 Z" fill="url(#glaze-reflection)" opacity="0.8" filter="url(#glaze-soft)"/>
+        <path d="M552 262 C554 343 550 420 544 480 C542 502 540 525 536 544 L548 543 C554 493 560 429 563 382 C566 333 568 286 568 258 Z" fill="url(#glaze-reflection)" opacity="0.24" filter="url(#glaze-soft)"/>
+        <path d="M340 540 C353 557 399 568 452 568 C505 568 551 557 564 540 L561 554 C547 569 503 577 452 577 C401 577 357 569 343 554 Z" fill="url(#heel-material)"/>
+        <path d="M350 558 C373 571 415 575 452 575 C491 575 531 570 554 557" fill="none" stroke="#35423b" stroke-width="1.1" opacity="0.55"/>
+        <path d="M324 261 C325 320 327 370 330 417" fill="none" stroke="#c6e4e0" stroke-width="1.3" opacity="0.25" filter="url(#edge-soft)"/>
+        <path d="M580 262 C579 314 577 365 575 401" fill="none" stroke="#cfc5df" stroke-width="1.1" opacity="0.2"/>
+        <path d="M579 288 C568 290 564 305 572 315 M572 437 C562 441 562 454 571 461" fill="none" stroke="#34483b" stroke-width="4.5" opacity="0.12" filter="url(#glaze-soft)"/>
+      </g>
+    </g>
+
+    <g id="handle-attachments">
+      <path d="M573 287 C581 282 590 284 598 291 C598 299 590 308 580 315 C574 318 568 313 569 305 C569 297 570 291 573 287 Z" fill="url(#upper-joint)" filter="url(#edge-soft)"/>
+      <path transform="translate(11 2)" d="M555 435 C563 434 573 439 579 447 C578 453 571 457 563 460 C556 461 551 455 551 448 C551 442 552 438 555 435 Z" fill="url(#lower-joint)" filter="url(#edge-soft)"/>
+    </g>
+
+    <g id="rim-and-coffee" transform="rotate(-1.3 452 234)">
+      <ellipse cx="452" cy="234" rx="130" ry="25.5" fill="url(#stoneware-material)"/>
+      <ellipse id="glazed-crown" cx="452" cy="231.9" rx="130" ry="25.4" fill="url(#fired-glaze)"/>
+      <use href="#mouth" fill="url(#inner-ceramic)" filter="url(#edge-soft)"/>
+      <g id="coffee" clip-path="url(#opening-clip)">
+        <ellipse cx="452" cy="247.6" rx="114" ry="18.4" fill="url(#coffee-material)"/>
+        <path d="M345 242 C363 234 404 229.2 452 229.2 C497 229.2 540 234 557 241" fill="none" stroke="url(#coffee-reflection)" stroke-width="1.1"/>
+      </g>
+      <path d="M365 249 C393 253.8 450 256.3 494 253.7" fill="none" stroke="url(#glaze-glint)" stroke-width="1.8" stroke-linecap="round" filter="url(#edge-soft)"/>
+      <path d="M399 210.7 C435 207.9 479 208.2 501 210.2" fill="none" stroke="url(#glaze-glint)" stroke-width="1.6" filter="url(#edge-soft)"/>
+    </g>
+  </g>
+
+  <g id="steam" transform="translate(-14 -43)" fill="url(#steam-density)" filter="url(#steam-soft)">
+    <path d="M450 287 C440 260 449 236 463 218 C475 202 479 191 472 177 C466 166 456 159 459 145 C462 130 479 122 493 119 C477 132 469 143 476 155 C486 170 493 184 487 200 C481 217 467 228 460 248 C454 264 456 276 456 287 Z"/>
+    <path d="M480 285 C484 266 482 247 478 234 C473 220 471 204 478 191 C485 177 497 172 510 163 C523 151 518 139 511 132 C530 140 535 153 524 166 C515 176 500 182 493 195 C486 209 486 222 490 235 C495 252 491 271 485 286 Z" opacity="0.68"/>
+    <path d="M455 241 C447 226 435 217 430 201 C428 184 436 171 452 164 C445 180 443 190 450 203 C458 218 463 227 460 240 Z" opacity="0.3"/>
+  </g>
+</svg>

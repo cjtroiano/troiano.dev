@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09090d">
+    <meta name="description" content="Fired clay, coffee and rising steam, drawn in a field of colored dots.">
+    <link rel="icon" href="data:,">
+    <title>Stoneware — dot study 02</title>
+    <meta name="color-scheme" content="dark">
+    <style>html { background: #09090d; }</style>
+    <noscript><style>figure img { visibility: visible; }</style></noscript>
+    <link rel="modulepreload" href="./stoneware-study.js">
+    <link rel="modulepreload" href="./stoneware-print.js">
+    <link rel="modulepreload" href="../studies.js">
+    <link rel="modulepreload" href="./steam-dots.js">
+    <link rel="preload" href="./stoneware-mug.svg" as="fetch" crossorigin>
+    <link rel="stylesheet" href="./stoneware.css">
+    <script type="module">
+      import { mountStudy } from './stoneware-study.js';
+      import { createDotSteam } from './steam-dots.js';
+
+      mountStudy({ id: 'dot-study', number: '02', label: 'Dot study', title: 'Stoneware', createSteam: createDotSteam });
+    </script>
+  </head>
+  <body>
+    <main>
+      <figure aria-label="A ribbed stoneware mug on a dark desk. Cyan and violet dots trace the clay, amber light catches the lip, and a plume of steam lifts from the coffee.">
+        <img src="./stoneware-mug.svg" width="1000" height="700" alt="Stoneware mug with a rounded brown lip and gently steaming coffee.">
+      </figure>
+    </main>
+  </body>
+</html>
