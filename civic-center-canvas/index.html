@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <title>Civic Center Canvas</title>
+    <title>Marin County Civic Center — canvas study — troiano.dev</title>
+    <meta name="description" content="A canvas drawing of the Marin County Civic Center. Moving dots trace the dome and roofline from the county logo against layers of stippled hills." />
+    <link rel="canonical" href="https://troiano.dev/civic-center-canvas/" />
     <!-- Dark from the first frame, before the stylesheet arrives (it has the same color). -->
     <style>html { background: #09090d; }</style>
     <link rel="modulepreload" href="civicCenterCanvas.js" />
@@ -14,7 +16,8 @@
     <link rel="stylesheet" href="civic-center-canvas.css" />
     <style>
       html,
-      body {
+      body,
+      main {
         height: 100%;
         margin: 0;
         background: var(--civic-center-canvas-ground);
@@ -25,15 +28,32 @@
         position: relative;
         height: 100%;
       }
+      .caption {
+        position: absolute; left: 1rem; bottom: 1rem; max-width: min(38ch, calc(100% - 4rem));
+        padding: 0.5rem 0.75rem; background: #09090deb; color: #ccc5d5;
+        font: 0.875rem/1.5 system-ui, sans-serif;
+      }
+      .caption summary { cursor: pointer; }
+      .caption h1 { font-size: 1.25rem; }
+      .caption a { color: #8edce2; }
     </style>
   </head>
   <body>
-    <div class="backdrop" id="civic-center-backdrop"></div>
+    <main>
+      <div class="backdrop" id="civic-center-backdrop"></div>
+      <details class="caption" open>
+        <summary>About this study</summary>
+        <h1>Marin County Civic Center</h1>
+        <p>The dome, spire and roofline come from the County of Marin logo. Dots travel along the drawing, with three layers of stippled hills behind it.</p>
+        <a href="../" target="_top">All visual studies</a>
+      </details>
+    </main>
     <script type="module">
       import { mountCivicCenterCanvas } from './civicCenterCanvas.js'
 
       // Returns a cleanup function that stops the animation and removes the canvases.
       mountCivicCenterCanvas(document.getElementById('civic-center-backdrop'))
+      document.querySelector('.caption').open = false
     </script>
   </body>
 </html>

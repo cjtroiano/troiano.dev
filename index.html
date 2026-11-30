@@ -6,21 +6,24 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#09090d">
     <link rel="icon" href="data:,">
-    <title>Studies — troiano.dev</title>
+    <title>Visual studies in code — troiano.dev</title>
+    <meta name="description" content="A gallery of canvas and SVG studies in light and motion, from the dotted roofline of the Marin County Civic Center to steam rising from a stoneware mug.">
+    <link rel="canonical" href="https://troiano.dev/">
     <style>
       :root { color-scheme: dark; background: #09090d; color: #ccc5d5; }
       html, body { height: 100%; margin: 0; }
       body { font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+      [hidden] { display: none !important; }
 
       iframe {
-        position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+        width: 100%; height: 100vh; height: 100dvh; border: 0; display: block;
         background: #09090d; transition: opacity 180ms ease-in;
       }
       /* Switching: fade the old study out, swap, and let the new one fade its own art in. */
       iframe.leaving { opacity: 0; }
 
       .switcher {
-        position: fixed; z-index: 1; top: clamp(12px, 2vw, 24px); left: 50%; transform: translateX(-50%);
+        position: absolute; z-index: 1; top: clamp(12px, 2vw, 24px); left: 50%; transform: translateX(-50%);
         display: flex; align-items: center; gap: 4px; padding: 4px;
         background: rgb(12 11 16 / 0.82); border: 1px solid #3b3744; border-radius: 3px;
         backdrop-filter: blur(6px);
@@ -38,10 +41,12 @@
       .switcher :is(button, select, a):hover { border-color: #8e78a4; color: #fff; }
       :focus-visible { outline: 2px solid #8edce2; outline-offset: 2px; }
 
-      noscript { display: block; max-width: 40rem; margin: 10vh auto; padding: 0 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+      .study-index { max-width: 40rem; margin: 0 auto; padding: 2rem 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+      .study-index a { color: #8edce2; }
 
       @media (prefers-reduced-motion: reduce) { .switcher, iframe { transition: none; } }
     </style>
+    <noscript><style>#stage { display: none; }</style></noscript>
   </head>
   <body>
     <nav class="switcher" aria-label="Studies" hidden>
@@ -50,16 +55,18 @@
       <button type="button" id="next" aria-label="Next study" title="Next (→)">→</button>
       <a id="open" target="_blank" rel="noopener" title="Open on its own page" aria-label="Open study in a new tab">↗</a>
     </nav>
-    <iframe id="stage" title="Study"></iframe>
-
-    <noscript>
-      <!-- Keep in step with the listed studies in studies.js. -->
-      <h1>Studies</h1>
-      <ul>
-        <li><a href="./civic-center-canvas/">Civic Center</a></li>
-        <li><a href="./stoneware/stoneware-nefos.html">Convection — vapor study</a></li>
-      </ul>
-    </noscript>
+    <main>
+      <iframe id="stage" title="Study"></iframe>
+      <section class="study-index" aria-labelledby="index-title">
+        <h1 id="index-title">Visual studies in code</h1>
+        <p>Experiments in light and motion, drawn with canvas and SVG. Open a study on its own:</p>
+        <!-- Generated from studies.js by scripts/sync-studies.mjs. -->
+        <ul id="listed-studies">
+          <li><a href="./civic-center-canvas/">Marin County Civic Center</a> — moving dots trace the dome and roofline.</li>
+          <li><a href="./stoneware/stoneware-nefos.html">Convection</a> — silver vapor folds above a stoneware mug.</li>
+        </ul>
+      </section>
+    </main>
 
     <script type="module">
       // Which studies appear here, and in what order, is set in studies.js.
@@ -77,7 +84,10 @@
       const indexFromHash = () => Math.max(0, studies.findIndex((s) => s.id === location.hash.slice(1)))
       let current = -1
 
+      stage.hidden = !studies.length
+
       function show(i) {
+        if (!studies.length) return
         i = (i + studies.length) % studies.length
         if (i === current) return
         current = i
@@ -86,7 +96,6 @@
         stage.title = s.label
         open.href = s.url
         pick.value = s.id
-        document.title = `${s.label} — Studies — troiano.dev`
         if (location.hash.slice(1) !== s.id) history.replaceState(null, '', `#${s.id}`)
       }
 

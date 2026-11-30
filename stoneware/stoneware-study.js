@@ -38,39 +38,22 @@ function studyLink(href, label, target) {
 }
 
 /**
- * Turns a <main> holding <figure><img src="scene.svg"></figure> into an animated dot print.
+ * Animates the study's <figure><img> and adds motion controls to its static caption.
  *
  *   id           this study's id in studies.js; links to every other listed study are added
- *   number, label, title   the footer caption
- *   inspiration  optional { href, label } credited under the title
  *   createSteam  ({ x, y, random }) => draw(ctx, seconds), e.g. from steam-dots.js or steam-vapor.js
  *   root         the <main> to mount into (defaults to the page's)
  */
-export async function mountStudy({
-  id, number, label, title, inspiration, createSteam, root: main = document.querySelector('main'),
-}) {
+export async function mountStudy({ id, createSteam, root: main = document.querySelector('main') }) {
   const figure = main.querySelector('figure');
   const source = figure.querySelector('img');
-  const footer = document.createElement('footer');
-  footer.innerHTML = `<div><p class="plate"><b></b> / <span></span></p><h1></h1>
-    <p id="notice" role="status" hidden></p></div>
-    <nav aria-label="Study controls"><button id="toggle" type="button" hidden>Pause motion</button></nav>`;
-  footer.querySelector('.plate b').textContent = number;
-  footer.querySelector('.plate span').textContent = label;
-  footer.querySelector('h1').textContent = title;
-  if (inspiration) {
-    const credit = document.createElement('p');
-    credit.className = 'credit';
-    credit.append('Steam after ', studyLink(inspiration.href, inspiration.label));
-    footer.querySelector('h1').after(credit);
-  }
+  const footer = main.querySelector('footer');
   // Other studies open in the switcher (top window), so they work alone or inside its iframe.
   footer.querySelector('nav').append(
     ...listedStudies.filter(study => study.id !== id)
       .map(study => studyLink(study.switcherUrl, study.label, '_top')),
     studyLink(source.src, 'Original SVG ↗'),
   );
-  main.append(footer);
 
   function addCanvas(id) {
     const canvas = document.createElement('canvas');
