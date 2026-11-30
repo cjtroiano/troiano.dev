@@ -17,12 +17,12 @@ function playFrames(button, draw) {
     request = requestAnimationFrame(tick);
   }
   function sync() {
-    button.textContent = playing ? 'Pause motion' : 'Play motion';
+    if (button) button.textContent = playing ? 'Pause motion' : 'Play motion';
     cancelAnimationFrame(request);
     previous = null;
     request = playing && !document.hidden ? requestAnimationFrame(tick) : 0;
   }
-  button.addEventListener('click', () => { playing = !playing; sync(); });
+  button?.addEventListener('click', () => { playing = !playing; sync(); });
   preference.addEventListener('change', () => { playing = !preference.matches; sync(); });
   document.addEventListener('visibilitychange', sync);
   draw(elapsed);
@@ -38,7 +38,7 @@ function studyLink(href, label, target) {
 }
 
 /**
- * Animates the study's <figure><img> and adds motion controls to its static caption.
+ * Animates the study's <figure><img> and wires up the static caption if present.
  *
  *   id           this study's id in studies.js; links to every other listed study are added
  *   createSteam  ({ x, y, random }) => draw(ctx, seconds), e.g. from steam-dots.js or steam-vapor.js
@@ -49,7 +49,7 @@ export async function mountStudy({ id, createSteam, root: main = document.queryS
   const source = figure.querySelector('img');
   const footer = main.querySelector('footer');
   // Other studies open in the switcher (top window), so they work alone or inside its iframe.
-  footer.querySelector('nav').append(
+  footer?.querySelector('nav')?.append(
     ...listedStudies.filter(study => study.id !== id)
       .map(study => studyLink(study.switcherUrl, study.label, '_top')),
     studyLink(source.src, 'Original SVG ↗'),
@@ -65,7 +65,7 @@ export async function mountStudy({ id, createSteam, root: main = document.queryS
     return canvas;
   }
   const plate = addCanvas('print'), motion = addCanvas('motion');
-  const toggle = footer.querySelector('#toggle');
+  const toggle = footer?.querySelector('#toggle');
   try {
     const { glints, x, y } = await preparePrint(plate, source.src);
     const drawSteam = createSteam({ x, y, random: randomFrom(0x3c8fa012) });
@@ -75,15 +75,17 @@ export async function mountStudy({ id, createSteam, root: main = document.queryS
       drawGlints(ctx, glints, seconds);
       drawSteam(ctx, seconds);
     });
-    toggle.hidden = false;
+    if (toggle) toggle.hidden = false;
     // stoneware.css fades the print and footer in from black on this class.
     main.classList.add('is-drawn');
   } catch (error) {
     console.error('Stoneware study:', error);
     // Only now does the SVG show: it's the fallback, not a preview (a hard cut to dots read as a flash).
     main.classList.add('is-fallback');
-    const notice = footer.querySelector('#notice');
-    notice.textContent = 'Canvas unavailable. Showing the original SVG.';
-    notice.hidden = false;
+    const notice = footer?.querySelector('#notice');
+    if (notice) {
+      notice.textContent = 'Canvas unavailable. Showing the original SVG.';
+      notice.hidden = false;
+    }
   }
 }

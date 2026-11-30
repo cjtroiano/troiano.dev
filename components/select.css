@@ -1,0 +1,109 @@
+.select {
+  position: relative;
+  min-width: 0;
+  color: #ccc5d5;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.select .select__trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid #514859;
+  border-radius: 2px;
+  background: rgb(24 21 29 / 0.85);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.select .select__value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (pointer: coarse) {
+  .select .select__trigger { min-height: 44px; }
+  .select .select__value {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+.select .select__trigger::after {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border: solid #b4a3c2;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.select .select__trigger[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(225deg);
+}
+.select .select__trigger:is(:hover, [aria-expanded="true"]) {
+  border-color: #8e78a4;
+  color: #fff;
+}
+.select .select__trigger:focus-visible {
+  outline: 2px solid #8edce2;
+  outline-offset: 2px;
+}
+
+.select .select__list {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  top: calc(100% + 5px);
+  box-sizing: border-box;
+  max-height: min(20rem, 65vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+  border: 1px solid #62546e;
+  border-radius: 3px;
+  background: rgb(17 15 21 / 0.97);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.28);
+}
+.select .select__option {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 24px 6px 8px;
+  border-radius: 1px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.select .select__option[data-active],
+.select .select__option:active {
+  background: #342d3d;
+  color: #fff;
+}
+@media (hover: hover) {
+  .select .select__option:hover { background: #342d3d; color: #fff; }
+}
+.select .select__option[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 9px;
+  width: 4px;
+  height: 8px;
+  border: solid #8edce2;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}

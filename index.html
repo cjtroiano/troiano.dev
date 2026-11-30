@@ -9,14 +9,16 @@
     <title>Visual studies in code — troiano.dev</title>
     <meta name="description" content="A gallery of canvas and SVG studies in light and motion, from the dotted roofline of the Marin County Civic Center to steam rising from a stoneware mug.">
     <link rel="canonical" href="https://troiano.dev/">
+    <link rel="stylesheet" href="./components/select.css">
     <style>
       :root { color-scheme: dark; background: #09090d; color: #ccc5d5; }
-      html, body { height: 100%; margin: 0; }
+      html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior-y: none; }
       body { font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
       [hidden] { display: none !important; }
 
+      main { height: 100vh; height: 100dvh; }
       iframe {
-        width: 100%; height: 100vh; height: 100dvh; border: 0; display: block;
+        width: 100%; height: 100%; border: 0; display: block;
         background: #09090d; transition: opacity 180ms ease-in;
       }
       /* Switching: fade the old study out, swap, and let the new one fade its own art in. */
@@ -24,6 +26,7 @@
 
       .switcher {
         position: absolute; z-index: 1; top: clamp(12px, 2vw, 24px); left: 50%; transform: translateX(-50%);
+        box-sizing: border-box; width: min(28em, calc(100% - 16px));
         display: flex; align-items: center; gap: 4px; padding: 4px;
         background: rgb(12 11 16 / 0.82); border: 1px solid #3b3744; border-radius: 3px;
         backdrop-filter: blur(6px);
@@ -31,53 +34,56 @@
       }
       .switcher.idle:not(:hover):not(:focus-within) { opacity: 0.25; }
 
-      .switcher button, .switcher select, .switcher a {
+      .switcher > .select { flex: 1; }
+      .switcher > button {
         min-height: 32px; padding: 4px 10px; border: 1px solid transparent; border-radius: 2px;
         background: transparent; color: inherit; font: inherit; letter-spacing: 0.08em; cursor: pointer;
-        text-decoration: none; display: inline-flex; align-items: center;
+        display: inline-flex; align-items: center;
       }
-      .switcher select { text-transform: uppercase; }
-      .switcher option { background: #0c0b10; text-transform: none; }
-      .switcher :is(button, select, a):hover { border-color: #8e78a4; color: #fff; }
+      .switcher > button:hover { border-color: #8e78a4; color: #fff; }
       :focus-visible { outline: 2px solid #8edce2; outline-offset: 2px; }
 
-      .study-index { max-width: 40rem; margin: 0 auto; padding: 2rem 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
-      .study-index a { color: #8edce2; }
-
+      @media (pointer: coarse) {
+        .switcher > button { min-width: 44px; min-height: 44px; justify-content: center; }
+      }
       @media (prefers-reduced-motion: reduce) { .switcher, iframe { transition: none; } }
     </style>
-    <noscript><style>#stage { display: none; }</style></noscript>
+    <noscript>
+      <style>
+        #stage { display: none; }
+        main { box-sizing: border-box; max-width: 40rem; margin: 0 auto; padding: 2rem 1.5rem; overflow: auto; font: 1rem/1.6 system-ui, sans-serif; }
+        main a { color: #8edce2; }
+      </style>
+    </noscript>
   </head>
   <body>
     <nav class="switcher" aria-label="Studies" hidden>
       <button type="button" id="prev" aria-label="Previous study" title="Previous (←)">←</button>
-      <select id="pick" aria-label="Choose a study"></select>
+      <div id="pick"></div>
       <button type="button" id="next" aria-label="Next study" title="Next (→)">→</button>
-      <a id="open" target="_blank" rel="noopener" title="Open on its own page" aria-label="Open study in a new tab">↗</a>
     </nav>
     <main>
       <iframe id="stage" title="Study"></iframe>
-      <section class="study-index" aria-labelledby="index-title">
-        <h1 id="index-title">Visual studies in code</h1>
-        <p>Experiments in light and motion, drawn with canvas and SVG. Open a study on its own:</p>
+      <noscript>
+        <h1>Visual studies in code</h1>
         <!-- Generated from studies.js by scripts/sync-studies.mjs. -->
         <ul id="listed-studies">
           <li><a href="./civic-center-canvas/">Marin County Civic Center</a> — moving dots trace the dome and roofline.</li>
           <li><a href="./stoneware/stoneware-nefos.html">Convection</a> — silver vapor folds above a stoneware mug.</li>
         </ul>
-      </section>
+      </noscript>
     </main>
 
     <script type="module">
       // Which studies appear here, and in what order, is set in studies.js.
       import { listedStudies as studies } from './studies.js'
+      import { mountSelect } from './components/select.js'
 
       const nav = document.querySelector('.switcher')
       const stage = document.getElementById('stage')
       const pick = document.getElementById('pick')
-      const open = document.getElementById('open')
 
-      for (const s of studies) pick.add(new Option(s.label, s.id))
+      const picker = mountSelect(pick, { label: 'Choose a study', options: studies, onChange: show })
       // One study needs no switcher; the art gets the whole screen.
       nav.hidden = studies.length < 2
 
@@ -89,13 +95,12 @@
       function show(i) {
         if (!studies.length) return
         i = (i + studies.length) % studies.length
+        picker.setSelectedIndex(i)
         if (i === current) return
         current = i
         const s = studies[i]
         swapStage(s.url)
         stage.title = s.label
-        open.href = s.url
-        pick.value = s.id
         if (location.hash.slice(1) !== s.id) history.replaceState(null, '', `#${s.id}`)
       }
 
@@ -103,25 +108,57 @@
       // Rapid clicks just retarget the pending swap, so only the last pick loads.
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
       let pendingUrl
+      function loadPendingStudy() {
+        if (stage.src !== pendingUrl) stage.src = pendingUrl
+        else stage.classList.remove('leaving')
+        pendingUrl = undefined
+      }
       function swapStage(url) {
-        if (!stage.getAttribute('src') || reduceMotion.matches) { stage.src = url; return }
         const fading = pendingUrl !== undefined
         pendingUrl = url
         if (fading) return
-        stage.classList.add('leaving')
-        stage.addEventListener('transitionend', () => {
-          stage.src = pendingUrl
-          pendingUrl = undefined
-        }, { once: true })
+        if (stage.hasAttribute('src') && !reduceMotion.matches) {
+          stage.classList.add('leaving')
+          const fade = stage.getAnimations().find((animation) => animation.transitionProperty === 'opacity')
+          if (fade) {
+            // Cancellation ends the wait too (e.g. reduced motion was enabled mid-fade).
+            fade.finished.then(loadPendingStudy, loadPendingStudy)
+            return
+          }
+        }
+        loadPendingStudy()
       }
-      stage.addEventListener('load', () => stage.classList.remove('leaving'))
+      // Pointer and touch events stay inside the frame, so bind each new study document.
+      function bindStudyInput(doc) {
+        let start
+        const passive = { capture: true, passive: true }
+        doc.addEventListener('pointerdown', picker.close, passive)
+        doc.addEventListener('touchstart', (e) => {
+          start = e.touches.length === 1 && !e.target.closest?.('a, button, input, select, textarea, [contenteditable]')
+            ? e.touches[0] : null
+        }, passive)
+        doc.addEventListener('touchcancel', () => { start = null }, passive)
+        doc.addEventListener('touchend', (e) => {
+          if (!start) return
+          const end = e.changedTouches[0]
+          const dx = end.clientX - start.clientX
+          const dy = end.clientY - start.clientY
+          start = null
+          if (!e.touches.length && Math.abs(dx) >= 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+            show(current + (dx < 0 ? 1 : -1))
+          }
+        }, passive)
+      }
+      stage.addEventListener('load', () => {
+        if (pendingUrl === undefined) stage.classList.remove('leaving')
+        if (studies.length > 1 && stage.contentDocument) bindStudyInput(stage.contentDocument)
+      })
 
       document.getElementById('prev').onclick = () => show(current - 1)
       document.getElementById('next').onclick = () => show(current + 1)
-      pick.onchange = () => show(studies.findIndex((s) => s.id === pick.value))
       addEventListener('hashchange', () => show(indexFromHash()))
       addEventListener('keydown', (e) => {
-        if (e.target === pick || e.altKey || e.metaKey || e.ctrlKey) return
+        if (pick.contains(e.target) || e.altKey || e.metaKey || e.ctrlKey) return
         if (e.key === 'ArrowLeft') show(current - 1)
         if (e.key === 'ArrowRight') show(current + 1)
       })

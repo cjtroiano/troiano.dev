@@ -16,7 +16,7 @@
     <link rel="modulepreload" href="./steam-vapor.js">
     <link rel="preload" href="./stoneware-mug.svg" as="fetch" crossorigin>
     <link rel="stylesheet" href="./stoneware.css">
-    <noscript><style>figure img { visibility: visible; } footer { opacity: 1; }</style></noscript>
+    <noscript><style>figure img { visibility: visible; }</style></noscript>
     <script type="module">
       import { mountStudy } from './stoneware-study.js';
       import { createVapor } from './steam-vapor.js';
@@ -26,21 +26,10 @@
   </head>
   <body>
     <main>
-      <figure aria-label="Fine silver steam billows and folds above coffee in a ribbed stoneware mug drawn in cyan and violet dots on a dark desk.">
+      <!-- Steam after Nefos: https://vorillaz.com/lab/nefos -->
+      <figure aria-label="Convection. Fine silver steam billows and folds above coffee in a ribbed stoneware mug drawn in cyan and violet dots on a dark desk. Steam after Nefos by Vorillaz.">
         <img src="./stoneware-mug.svg" width="1000" height="700" alt="Stoneware mug with a rounded brown lip and steam rising from the coffee.">
       </figure>
-      <footer>
-        <div>
-          <p class="plate"><b>03</b> / Vapor study</p>
-          <h1>Convection</h1>
-          <p class="credit">A sheet of silver vapor folds above the coffee. Steam after <a href="https://vorillaz.com/lab/nefos">Nefos</a>.</p>
-          <p id="notice" role="status" hidden></p>
-        </div>
-        <nav aria-label="Study controls">
-          <button id="toggle" type="button" hidden>Pause motion</button>
-          <a href="../" target="_top">All visual studies</a>
-        </nav>
-      </footer>
     </main>
   </body>
 </html>
